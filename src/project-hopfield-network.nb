@@ -1,0 +1,49 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      1087,         39]
+NotebookOptionsPosition[       732,         25]
+NotebookOutlinePosition[      1130,         41]
+CellTagsIndexPosition[      1087,         38]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell["Hopfield Network Main Folder", "Subtitle",
+ CellChangeTimes->{{4.005916981236717*^9, 
+  4.005916999541622*^9}},ExpressionUUID->"6b14cb27-cd7d-5341-b4ca-\
+6ae4b249be4c"]
+},
+WindowSize->{571, 478},
+WindowMargins->{{189, Automatic}, {11, Automatic}},
+FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"0842359f-6122-fd40-8e3b-20a25e32c48a"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[554, 20, 174, 3, 52, "Subtitle",ExpressionUUID->"6b14cb27-cd7d-5341-b4ca-6ae4b249be4c"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
