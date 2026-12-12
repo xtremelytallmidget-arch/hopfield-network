@@ -10,21 +10,252 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[      1087,         39]
-NotebookOptionsPosition[       732,         25]
-NotebookOutlinePosition[      1130,         41]
-CellTagsIndexPosition[      1087,         38]
+NotebookDataLength[     11223,        281]
+NotebookOptionsPosition[     10297,        256]
+NotebookOutlinePosition[     10696,        272]
+CellTagsIndexPosition[     10653,        269]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell[CellGroupData[{
 Cell["Hopfield Network Main Folder", "Subtitle",
  CellChangeTimes->{{4.005916981236717*^9, 
   4.005916999541622*^9}},ExpressionUUID->"6b14cb27-cd7d-5341-b4ca-\
-6ae4b249be4c"]
+6ae4b249be4c"],
+
+Cell[BoxData[
+ RowBox[{"Clear", "[", "\"\<`*\>\"", "]"}]], "Input",
+ CellChangeTimes->{{4.006100095156908*^9, 4.0061001004022827`*^9}},
+ CellLabel->"In[7]:=",ExpressionUUID->"63db8294-d1d0-cb45-95ee-5ae6328bb3fa"],
+
+Cell[CellGroupData[{
+
+Cell["The Energy Function:", "Section",
+ CellChangeTimes->{{4.0060959383753967`*^9, 
+  4.006095945239847*^9}},ExpressionUUID->"3abde753-d917-af4c-8baf-\
+ea89cfa347e8"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"initialstate", " ", "=", 
+   RowBox[{"Table", "[", 
+    RowBox[{
+     RowBox[{"Table", "[", 
+      RowBox[{
+       RowBox[{"RandomChoice", "[", 
+        RowBox[{"{", 
+         RowBox[{
+          RowBox[{"-", "1"}], ",", "1"}], "}"}], "]"}], ",", "10"}], "]"}], ",",
+      "10"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"MatrixForm", "[", "%", "]"}]}], "Input",
+ CellChangeTimes->{{4.0060991559723988`*^9, 4.0060992040773106`*^9}, {
+  4.006099342751026*^9, 4.0060993505189056`*^9}, {4.0060994107878437`*^9, 
+  4.0060994149170876`*^9}, {4.0060994737232704`*^9, 4.0060995132743073`*^9}, {
+  4.006099580513994*^9, 4.0060995836118374`*^9}, {4.0060996595317154`*^9, 
+  4.006099706527588*^9}, {4.006099842750723*^9, 4.0060998855067673`*^9}, {
+  4.006099947574213*^9, 4.006099951841196*^9}, {4.006100110107788*^9, 
+  4.006100143555868*^9}, {4.0061006867795715`*^9, 4.006100696409998*^9}},
+ CellLabel->"In[18]:=",ExpressionUUID->"86629490-1106-8749-ab47-91a5a40b14b4"],
+
+Cell[BoxData[
+ TagBox[
+  RowBox[{"(", "\[NoBreak]", GridBox[{
+     {"1", 
+      RowBox[{"-", "1"}], "1", "1", "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}]},
+     {"1", "1", "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], "1"},
+     {"1", "1", "1", 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], "1", "1", "1", "1"},
+     {"1", "1", "1", 
+      RowBox[{"-", "1"}], "1", "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1"},
+     {"1", "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", "1"},
+     {
+      RowBox[{"-", "1"}], "1", "1", "1", "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", "1"},
+     {
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1"},
+     {
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], "1", "1", "1", 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}]},
+     {
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", "1", 
+      RowBox[{"-", "1"}], "1", "1", "1", 
+      RowBox[{"-", "1"}]},
+     {
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", 
+      RowBox[{"-", "1"}], 
+      RowBox[{"-", "1"}], "1", "1", "1"}
+    },
+    GridBoxAlignment->{"Columns" -> {{Center}}, "Rows" -> {{Baseline}}},
+    GridBoxSpacings->{"Columns" -> {
+        Offset[0.27999999999999997`], {
+         Offset[0.7]}, 
+        Offset[0.27999999999999997`]}, "Rows" -> {
+        Offset[0.2], {
+         Offset[0.4]}, 
+        Offset[0.2]}}], "\[NoBreak]", ")"}],
+  Function[BoxForm`e$, 
+   MatrixForm[BoxForm`e$]]]], "Output",
+ CellChangeTimes->{
+  4.006099516489853*^9, 4.006099671483692*^9, 4.0060997020380154`*^9, 
+   4.0060998623621216`*^9, 4.006100067506977*^9, {4.00610010338422*^9, 
+   4.006100145097477*^9}, 4.0061006980360317`*^9},
+ CellLabel->
+  "Out[19]//MatrixForm=",ExpressionUUID->"4e7d54e2-998a-6a43-b6d9-\
+1aec600baad8"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{"\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"energyfunc", "[", 
+    RowBox[{"inputmatrix_", ",", "weightmatrix_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{
+      "totalenergylist", ",", "n0value", ",", "everynvalue", ",", "n0Nenergy",
+        ",", "n0TotalEnergyfunc", ",", "n0TotalEnergy", ",", "flattenedinput",
+        ",", "listofweightsandvalues", ",", "nweight", ",", "nenergyvalues", ",",
+        "i", ",", "j"}], "}"}], ",", "\[IndentingNewLine]", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"totalenergylist", "=", 
+       RowBox[{"{", "}"}]}], ";", "\[IndentingNewLine]", 
+      RowBox[{"flattenedinput", "=", 
+       RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], ";", 
+      "\[IndentingNewLine]", "\[IndentingNewLine]", 
+      RowBox[{"For", "[", 
+       RowBox[{
+        RowBox[{"i", "=", "1"}], ",", 
+        RowBox[{"i", "<", 
+         RowBox[{"Length", "[", "flattenedinput", "]"}]}], ",", 
+        RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", 
+        RowBox[{"For", "[", 
+         RowBox[{
+          RowBox[{"j", "=", "1"}], ",", 
+          RowBox[{"j", "<", 
+           RowBox[{"Length", "[", "flattenedinput", "]"}]}], ",", 
+          RowBox[{"j", "++"}], ",", "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"n0value", "=", 
+            RowBox[{"flattenedinput", "[", 
+             RowBox[{"[", "i", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+           RowBox[{"everynvalue", "=", 
+            RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{
+              RowBox[{"n0TotalEnergyfunc", "[", 
+               RowBox[{"x", ",", "y"}], "]"}], "=", 
+              RowBox[{"n0value", "*", "x", "*", "y"}]}], ";"}], "*)"}], 
+           "\[IndentingNewLine]", 
+           RowBox[{"nweight", "=", 
+            RowBox[{
+             RowBox[{"weightmatrix", "[", 
+              RowBox[{"[", "i", "]"}], "]"}], "[", 
+             RowBox[{"[", "j", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+           "\[IndentingNewLine]", 
+           RowBox[{"nenergyvalues", "=", 
+            RowBox[{"MapThread", "[", 
+             RowBox[{
+              RowBox[{
+               RowBox[{"n0value", "*", "#1", "*", "#2"}], " ", "&"}], ",", 
+              RowBox[{"{", 
+               RowBox[{"everynvalue", ",", "nweight"}], "}"}]}], "]"}]}], ";",
+            "\[IndentingNewLine]", "\[IndentingNewLine]", 
+           RowBox[{"(*", 
+            RowBox[{
+             RowBox[{"listofweightsandvalues", "=", 
+              RowBox[{"Table", "[", "]"}]}], ";", "\[IndentingNewLine]", 
+             RowBox[{"n0TotalEnergy", "=", 
+              RowBox[{"n0TotalEnergy", "@@@"}]}], ";"}], "*)"}], 
+           "\[IndentingNewLine]", 
+           RowBox[{"n0TotalEnergy", "=", 
+            RowBox[{"Total", "[", "nenergyvalues", "]"}]}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"AppendTo", "[", 
+            RowBox[{"totalenergylist", ",", "n0TotalEnergy"}], "]"}], ";", 
+           "\[IndentingNewLine]", 
+           RowBox[{"Total", "[", "n0TotalEnergy", "]"}]}]}], 
+         "\[IndentingNewLine]", "]"}]}], "\[IndentingNewLine]", "]"}], 
+      ";"}]}], "\[IndentingNewLine]", "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.006100149360548*^9, 4.006100174983282*^9}, {
+   4.0061014494804287`*^9, 4.0061014771355934`*^9}, {4.00610150815123*^9, 
+   4.006101553758032*^9}, {4.0061016616703205`*^9, 4.006101744360264*^9}, {
+   4.0061018053957767`*^9, 4.006101859560732*^9}, {4.006102024138134*^9, 
+   4.0061020781759033`*^9}, {4.0061022435374966`*^9, 
+   4.0061023305653934`*^9}, {4.006102405130604*^9, 4.00610240750334*^9}, {
+   4.0061024438304176`*^9, 4.0061025222638264`*^9}, {4.0061025764283543`*^9, 
+   4.0061026107359047`*^9}, {4.006102641501753*^9, 4.0061026672366867`*^9}, {
+   4.0061027066432667`*^9, 4.006102780232973*^9}, {4.0061028116328316`*^9, 
+   4.006102813718773*^9}, {4.006102869216612*^9, 4.0061028962317486`*^9}, {
+   4.0061029296538982`*^9, 4.006102955578409*^9}, {4.006102988122076*^9, 
+   4.006102988822016*^9}, {4.006103595736578*^9, 4.0061036264063644`*^9}, {
+   4.006103706710705*^9, 4.006103751044363*^9}, {4.0061037831558495`*^9, 
+   4.0061037948500195`*^9}, {4.0061039302302265`*^9, 4.006103983237797*^9}, {
+   4.0061040257056656`*^9, 4.006104055951086*^9}, {4.0061041919767933`*^9, 
+   4.0061042086209316`*^9}, {4.0061043355347176`*^9, 4.006104410650055*^9}, {
+   4.006104443271593*^9, 4.006104466164459*^9}, {4.0061045362118397`*^9, 
+   4.006104539695778*^9}, {4.006104742813305*^9, 4.0061047516048946`*^9}, {
+   4.0061050268997746`*^9, 4.0061050328244057`*^9}, {4.006105072800804*^9, 
+   4.0061051052612476`*^9}, {4.0061052604689007`*^9, 
+   4.0061053452603664`*^9}, {4.0061054764198246`*^9, 
+   4.0061054804443607`*^9}, {4.0061055912304344`*^9, 
+   4.0061056762620087`*^9}, {4.0061057296946487`*^9, 4.00610577512978*^9}, {
+   4.006105951140911*^9, 4.0061061192356586`*^9}, {4.0061061826630535`*^9, 
+   4.0061061845004883`*^9}, 4.006106224699049*^9, {4.006106285257286*^9, 
+   4.0061063992542133`*^9}, {4.0061065222841454`*^9, 
+   4.0061065373482456`*^9}, {4.0061066197795467`*^9, 
+   4.0061067034769955`*^9}, {4.0061067568103676`*^9, 
+   4.0061067869317245`*^9}, {4.006106827146719*^9, 4.0061068442856903`*^9}, {
+   4.006106887139412*^9, 4.006106923469742*^9}, {4.0061070292883434`*^9, 
+   4.00610706861166*^9}, {4.0061071036075077`*^9, 4.006107170068966*^9}, {
+   4.0061072418982735`*^9, 4.0061072693433876`*^9}, {4.0061073767733765`*^9, 
+   4.0061074016168175`*^9}},
+ CellLabel->"In[24]:=",ExpressionUUID->"3ab163fd-4060-774c-bd66-a615a6ec0cb8"]
+}, Open  ]]
+}, Open  ]]
 },
-WindowSize->{571, 478},
-WindowMargins->{{189, Automatic}, {11, Automatic}},
+WindowSize->{611, 395.5},
+WindowMargins->{{Automatic, 46}, {Automatic, 21}},
 FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
 ExpressionUUID->"0842359f-6122-fd40-8e3b-20a25e32c48a"
@@ -40,10 +271,19 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[554, 20, 174, 3, 52, "Subtitle",ExpressionUUID->"6b14cb27-cd7d-5341-b4ca-6ae4b249be4c"]
+Cell[CellGroupData[{
+Cell[576, 22, 174, 3, 52, "Subtitle",ExpressionUUID->"6b14cb27-cd7d-5341-b4ca-6ae4b249be4c"],
+Cell[753, 27, 213, 3, 28, "Input",ExpressionUUID->"63db8294-d1d0-cb45-95ee-5ae6328bb3fa"],
+Cell[CellGroupData[{
+Cell[991, 34, 167, 3, 66, "Section",ExpressionUUID->"3abde753-d917-af4c-8baf-ea89cfa347e8"],
+Cell[CellGroupData[{
+Cell[1183, 41, 1005, 20, 47, "Input",ExpressionUUID->"86629490-1106-8749-ab47-91a5a40b14b4"],
+Cell[2191, 63, 2362, 77, 193, "Output",ExpressionUUID->"4e7d54e2-998a-6a43-b6d9-1aec600baad8"]
+}, Open  ]],
+Cell[4568, 143, 5701, 109, 522, "Input",ExpressionUUID->"3ab163fd-4060-774c-bd66-a615a6ec0cb8"]
+}, Open  ]]
+}, Open  ]]
 }
 ]
 *)
-
-(* End of internal cache information *)
 
