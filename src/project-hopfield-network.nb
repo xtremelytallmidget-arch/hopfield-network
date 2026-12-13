@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     11165,        278]
-NotebookOptionsPosition[     10146,        252]
-NotebookOutlinePosition[     10545,        268]
-CellTagsIndexPosition[     10502,        265]
+NotebookDataLength[     12132,        302]
+NotebookOptionsPosition[     10925,        274]
+NotebookOutlinePosition[     11326,        290]
+CellTagsIndexPosition[     11283,        287]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -240,18 +240,40 @@ Cell[BoxData[
   RowBox[{"equivalentenergyfunc", "[", 
    RowBox[{"inputmatrix_", ",", "weightmatrix_"}], "]"}], ":=", " ", 
   RowBox[{
-   RowBox[{
-    RowBox[{"Flatten", "[", "inputmatrix", "]"}], ".", "weightmatrix", ".", 
-    RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], "/", "2"}]}]], "Input",
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{"Flatten", "[", "inputmatrix", "]"}], ".", "weightmatrix", ".", 
+     RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], ")"}], "/", 
+   "2"}]}]], "Input",
  CellChangeTimes->{{4.0061087771662025`*^9, 4.006108818676548*^9}, {
   4.0061089190635986`*^9, 4.00610898571146*^9}, {4.00610907177598*^9, 
-  4.0061090727459545`*^9}},
- CellLabel->"In[25]:=",ExpressionUUID->"2c9a3576-6d6d-824a-b15a-e3b72936c98a"]
+  4.0061090727459545`*^9}, {4.0061097069202347`*^9, 
+  4.006109708901127*^9}},ExpressionUUID->"2c9a3576-6d6d-824a-b15a-\
+e3b72936c98a"],
+
+Cell["\<\
+The diagonal of the weights matrix must be entirely 0s, in order to not \
+include the energy of each neuron with itself.\
+\>", "Text",
+ CellChangeTimes->{{4.006109597901108*^9, 
+  4.0061096352741528`*^9}},ExpressionUUID->"4ea5fc48-b77d-414e-ba6f-\
+97a42eedc380"],
+
+Cell["\<\
+I realized after building it that the function could be much simplified \
+through the use of linear algebra. I think this was an important lesson on \
+the importance of linear algebra and recognizing what I am actually trying to \
+do.\
+\>", "Text",
+ CellChangeTimes->{{4.0061096452492123`*^9, 4.0061096894781303`*^9}, {
+  4.0061097556297817`*^9, 
+  4.0061097900994377`*^9}},ExpressionUUID->"e2130e51-cfbb-d947-99f9-\
+4e2c1650c8d3"]
 }, Open  ]]
 }, Open  ]]
 },
 WindowSize->{611, 395.5},
-WindowMargins->{{Automatic, 46}, {Automatic, 21}},
+WindowMargins->{{Automatic, 98.5}, {25, Automatic}},
 FrontEndVersion->"15.0 for Microsoft Windows (64-bit) (July 2, 2026)",
 StyleDefinitions->"Default.nb",
 ExpressionUUID->"0842359f-6122-fd40-8e3b-20a25e32c48a"
@@ -277,7 +299,9 @@ Cell[1183, 41, 1005, 20, 47, "Input",ExpressionUUID->"86629490-1106-8749-ab47-91
 Cell[2191, 63, 2362, 77, 193, "Output",ExpressionUUID->"4e7d54e2-998a-6a43-b6d9-1aec600baad8"]
 }, Open  ]],
 Cell[4568, 143, 4991, 92, 427, "Input",ExpressionUUID->"3ab163fd-4060-774c-bd66-a615a6ec0cb8"],
-Cell[9562, 237, 556, 11, 47, "Input",ExpressionUUID->"2c9a3576-6d6d-824a-b15a-e3b72936c98a"]
+Cell[9562, 237, 616, 14, 47, "Input",ExpressionUUID->"2c9a3576-6d6d-824a-b15a-e3b72936c98a"],
+Cell[10181, 253, 272, 6, 55, "Text",ExpressionUUID->"4ea5fc48-b77d-414e-ba6f-97a42eedc380"],
+Cell[10456, 261, 441, 9, 77, "Text",ExpressionUUID->"e2130e51-cfbb-d947-99f9-4e2c1650c8d3"]
 }, Open  ]]
 }, Open  ]]
 }
