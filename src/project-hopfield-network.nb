@@ -10,10 +10,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[       154,          7]
-NotebookDataLength[     11223,        281]
-NotebookOptionsPosition[     10297,        256]
-NotebookOutlinePosition[     10696,        272]
-CellTagsIndexPosition[     10653,        269]
+NotebookDataLength[     11165,        278]
+NotebookOptionsPosition[     10146,        252]
+NotebookOutlinePosition[     10545,        268]
+CellTagsIndexPosition[     10502,        265]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -150,10 +150,9 @@ Cell[BoxData[
     RowBox[{
      RowBox[{"{", 
       RowBox[{
-      "totalenergylist", ",", "n0value", ",", "everynvalue", ",", "n0Nenergy",
-        ",", "n0TotalEnergyfunc", ",", "n0TotalEnergy", ",", "flattenedinput",
-        ",", "listofweightsandvalues", ",", "nweight", ",", "nenergyvalues", ",",
-        "i", ",", "j"}], "}"}], ",", "\[IndentingNewLine]", 
+      "totalenergylist", ",", "n0value", ",", "everynvalue", ",", 
+       "n0TotalEnergy", ",", "flattenedinput", ",", "nweights", ",", 
+       "nenergyvalues", ",", "i"}], "}"}], ",", "\[IndentingNewLine]", 
      "\[IndentingNewLine]", 
      RowBox[{
       RowBox[{"totalenergylist", "=", 
@@ -164,59 +163,38 @@ Cell[BoxData[
       RowBox[{"For", "[", 
        RowBox[{
         RowBox[{"i", "=", "1"}], ",", 
-        RowBox[{"i", "<", 
+        RowBox[{"i", "<=", 
          RowBox[{"Length", "[", "flattenedinput", "]"}]}], ",", 
         RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", 
-        RowBox[{"For", "[", 
-         RowBox[{
-          RowBox[{"j", "=", "1"}], ",", 
-          RowBox[{"j", "<", 
-           RowBox[{"Length", "[", "flattenedinput", "]"}]}], ",", 
-          RowBox[{"j", "++"}], ",", "\[IndentingNewLine]", 
-          RowBox[{
-           RowBox[{"n0value", "=", 
-            RowBox[{"flattenedinput", "[", 
-             RowBox[{"[", "i", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
-           RowBox[{"everynvalue", "=", 
-            RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], ";", 
-           "\[IndentingNewLine]", 
-           RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"n0value", "=", 
+          RowBox[{"flattenedinput", "[", 
+           RowBox[{"[", "i", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+         RowBox[{"everynvalue", "=", 
+          RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"nweights", "=", 
+          RowBox[{"weightmatrix", "[", 
+           RowBox[{"[", "i", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
+         "\[IndentingNewLine]", 
+         RowBox[{"nenergyvalues", "=", 
+          RowBox[{"MapThread", "[", 
+           RowBox[{
             RowBox[{
-             RowBox[{
-              RowBox[{"n0TotalEnergyfunc", "[", 
-               RowBox[{"x", ",", "y"}], "]"}], "=", 
-              RowBox[{"n0value", "*", "x", "*", "y"}]}], ";"}], "*)"}], 
-           "\[IndentingNewLine]", 
-           RowBox[{"nweight", "=", 
-            RowBox[{
-             RowBox[{"weightmatrix", "[", 
-              RowBox[{"[", "i", "]"}], "]"}], "[", 
-             RowBox[{"[", "j", "]"}], "]"}]}], ";", "\[IndentingNewLine]", 
-           "\[IndentingNewLine]", 
-           RowBox[{"nenergyvalues", "=", 
-            RowBox[{"MapThread", "[", 
-             RowBox[{
-              RowBox[{
-               RowBox[{"n0value", "*", "#1", "*", "#2"}], " ", "&"}], ",", 
-              RowBox[{"{", 
-               RowBox[{"everynvalue", ",", "nweight"}], "}"}]}], "]"}]}], ";",
-            "\[IndentingNewLine]", "\[IndentingNewLine]", 
-           RowBox[{"(*", 
-            RowBox[{
-             RowBox[{"listofweightsandvalues", "=", 
-              RowBox[{"Table", "[", "]"}]}], ";", "\[IndentingNewLine]", 
-             RowBox[{"n0TotalEnergy", "=", 
-              RowBox[{"n0TotalEnergy", "@@@"}]}], ";"}], "*)"}], 
-           "\[IndentingNewLine]", 
-           RowBox[{"n0TotalEnergy", "=", 
-            RowBox[{"Total", "[", "nenergyvalues", "]"}]}], ";", 
-           "\[IndentingNewLine]", 
-           RowBox[{"AppendTo", "[", 
-            RowBox[{"totalenergylist", ",", "n0TotalEnergy"}], "]"}], ";", 
-           "\[IndentingNewLine]", 
-           RowBox[{"Total", "[", "n0TotalEnergy", "]"}]}]}], 
-         "\[IndentingNewLine]", "]"}]}], "\[IndentingNewLine]", "]"}], 
-      ";"}]}], "\[IndentingNewLine]", "]"}]}]}]], "Input",
+             RowBox[{"n0value", "*", "#1", "*", "#2"}], " ", "&"}], ",", 
+            RowBox[{"{", 
+             RowBox[{"everynvalue", ",", "nweights"}], "}"}]}], "]"}]}], ";", 
+         "\[IndentingNewLine]", "\[IndentingNewLine]", 
+         RowBox[{"n0TotalEnergy", "=", 
+          RowBox[{"Total", "[", "nenergyvalues", "]"}]}], ";", 
+         "\[IndentingNewLine]", 
+         RowBox[{"AppendTo", "[", 
+          RowBox[{"totalenergylist", ",", "n0TotalEnergy"}], "]"}], ";"}]}], 
+       "\[IndentingNewLine]", "\[IndentingNewLine]", "]"}], ";", 
+      "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"Total", "[", "totalenergylist", "]"}], "/", "2"}]}]}], 
+    "\[IndentingNewLine]", "]"}]}]}]], "Input",
  CellChangeTimes->{{4.006100149360548*^9, 4.006100174983282*^9}, {
    4.0061014494804287`*^9, 4.0061014771355934`*^9}, {4.00610150815123*^9, 
    4.006101553758032*^9}, {4.0061016616703205`*^9, 4.006101744360264*^9}, {
@@ -249,8 +227,26 @@ Cell[BoxData[
    4.006106887139412*^9, 4.006106923469742*^9}, {4.0061070292883434`*^9, 
    4.00610706861166*^9}, {4.0061071036075077`*^9, 4.006107170068966*^9}, {
    4.0061072418982735`*^9, 4.0061072693433876`*^9}, {4.0061073767733765`*^9, 
-   4.0061074016168175`*^9}},
- CellLabel->"In[24]:=",ExpressionUUID->"3ab163fd-4060-774c-bd66-a615a6ec0cb8"]
+   4.0061074016168175`*^9}, {4.006108205250969*^9, 4.0061082107595863`*^9}, {
+   4.0061082435249805`*^9, 4.0061082739980335`*^9}, {4.006108397764286*^9, 
+   4.006108450661417*^9}, {4.0061084890197277`*^9, 4.006108503347048*^9}, {
+   4.0061085652955647`*^9, 4.0061085742043896`*^9}, {4.006108632669548*^9, 
+   4.0061086505624886`*^9}, {4.0061087448217278`*^9, 
+   4.006108750428892*^9}},ExpressionUUID->"3ab163fd-4060-774c-bd66-\
+a615a6ec0cb8"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"equivalentenergyfunc", "[", 
+   RowBox[{"inputmatrix_", ",", "weightmatrix_"}], "]"}], ":=", " ", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"Flatten", "[", "inputmatrix", "]"}], ".", "weightmatrix", ".", 
+    RowBox[{"Flatten", "[", "inputmatrix", "]"}]}], "/", "2"}]}]], "Input",
+ CellChangeTimes->{{4.0061087771662025`*^9, 4.006108818676548*^9}, {
+  4.0061089190635986`*^9, 4.00610898571146*^9}, {4.00610907177598*^9, 
+  4.0061090727459545`*^9}},
+ CellLabel->"In[25]:=",ExpressionUUID->"2c9a3576-6d6d-824a-b15a-e3b72936c98a"]
 }, Open  ]]
 }, Open  ]]
 },
@@ -280,7 +276,8 @@ Cell[CellGroupData[{
 Cell[1183, 41, 1005, 20, 47, "Input",ExpressionUUID->"86629490-1106-8749-ab47-91a5a40b14b4"],
 Cell[2191, 63, 2362, 77, 193, "Output",ExpressionUUID->"4e7d54e2-998a-6a43-b6d9-1aec600baad8"]
 }, Open  ]],
-Cell[4568, 143, 5701, 109, 522, "Input",ExpressionUUID->"3ab163fd-4060-774c-bd66-a615a6ec0cb8"]
+Cell[4568, 143, 4991, 92, 427, "Input",ExpressionUUID->"3ab163fd-4060-774c-bd66-a615a6ec0cb8"],
+Cell[9562, 237, 556, 11, 47, "Input",ExpressionUUID->"2c9a3576-6d6d-824a-b15a-e3b72936c98a"]
 }, Open  ]]
 }, Open  ]]
 }
